@@ -1,0 +1,402 @@
+{
+  "versao": "2026-11-27",
+  "nota": "Fatos só de páginas oficiais (campo fonte), lidas em 27/11/2026. Planos e status mudam: confira a fonte antes de decidir.",
+  "problemas": {
+    "app": "quero uma ferramenta minha no computador, fora do chat",
+    "pr": "perco tempo do commit ao merge (PR, revisão, teste quebrado)",
+    "revisao-equipe": "o time demora para revisar e aprovar PR",
+    "reuniao": "reunião sem nota, sem resumo, sem próximo passo",
+    "brainstorm": "ideias soltas que eu preciso organizar",
+    "planilha": "planilha e fórmula tomam meu tempo",
+    "dados": "dados no banco que ninguém consegue ver",
+    "ferramentas": "fico trocando de aba entre o Claude e outras ferramentas",
+    "automacao": "tarefa longa que eu queria deixar rodando",
+    "contexto": "o contexto enche rápido em tarefa com muitas ferramentas",
+    "custo": "o limite do plano acaba antes da semana",
+    "tarefa-dificil": "o modelo trava em tarefa longa e difícil",
+    "fluxo-codigo": "programo pulando entre editor, terminal e navegador"
+  },
+  "novidades": [
+    {
+      "id": "app",
+      "nome": "Instalar como app",
+      "oque": "a página que o Claude faz (artifact) vira app no computador, com janela, ícone, aviso e atalho",
+      "planos": [
+        "free",
+        "pro",
+        "max",
+        "ultra",
+        "team",
+        "enterprise"
+      ],
+      "plataformas": [
+        "desktop-mac",
+        "desktop-win"
+      ],
+      "status": "beta (Enterprise vem desligado)",
+      "problemas": [
+        "app",
+        "ferramentas"
+      ],
+      "teste_minutos": 10,
+      "teste": [
+        "No Claude Desktop, peça uma página simples que você usaria todo dia (ex.: um cronômetro de foco).",
+        "Abra o artifact, menu do título → Install as app → Install.",
+        "Abra pelo ícone e conceda só a permissão que ele precisa (ex.: notificação)."
+      ],
+      "serviu_se": "você abriu pelo ícone pelo menos 3 vezes na semana",
+      "cuidado": "a Anthropic não revisa os apps; acesso total só para app que você escreveu. Pedidos do app contam no limite. Sem Linux, web e celular.",
+      "kit": "https://inematds.github.io/apps-do-claude/guia/",
+      "fonte": "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app",
+      "planos_confirmado": true
+    },
+    {
+      "id": "ship",
+      "nome": "/ship no Claude Code",
+      "oque": "um comando faz commit, push, abre o PR, revisa, conserta o que falhar e vigia o PR por até 7 dias; não faz merge",
+      "planos": [
+        "pro",
+        "max",
+        "ultra",
+        "team",
+        "enterprise"
+      ],
+      "plataformas": [
+        "terminal",
+        "desktop-mac",
+        "desktop-win",
+        "desktop-linux"
+      ],
+      "status": "disponível (Claude Code 2.1.330+, gh 2.63+, git 2.38+)",
+      "problemas": [
+        "pr"
+      ],
+      "teste_minutos": 10,
+      "teste": [
+        "Num repositório de teste no GitHub, crie uma branch e mude uma linha.",
+        "Confira: claude --version (2.1.330+), gh --version (2.63+) e gh auth status.",
+        "Digite /ship e acompanhe: commit, PR aberto, revisão, conserto. O merge continua seu."
+      ],
+      "serviu_se": "o PR chegou revisado e com os testes verdes sem você abrir o navegador",
+      "cuidado": "roda com as SUAS permissões do gh: faça o primeiro teste num repositório de teste. O merge é sempre seu.",
+      "kit": "",
+      "fonte": "https://code.claude.com/docs/en/ship-command",
+      "planos_confirmado": false
+    },
+    {
+      "id": "ship-equipe",
+      "nome": "Claude Ship para equipes",
+      "oque": "Code Review (rápido, padrão, profundo), PR Steward (conserta teste, conflito e comentário) e Approvals (aprova só o que o arquivo de política permite)",
+      "planos": [
+        "team",
+        "enterprise"
+      ],
+      "plataformas": [
+        "web"
+      ],
+      "status": "Code Review GA; Steward e Approvals beta; só GitHub",
+      "problemas": [
+        "pr",
+        "revisao-equipe"
+      ],
+      "teste_minutos": 30,
+      "teste": [
+        "Com o dono da conta, ligue o Code Review em UM repositório.",
+        "Comece o Approvals em modo observar, com uma política curta (ex.: só docs e testes).",
+        "Compare uma semana: tempo até o primeiro review e PRs aprovados pela política."
+      ],
+      "serviu_se": "o tempo até o primeiro review caiu e nenhum PR passou sem quem devia ver",
+      "cuidado": "cobrado por tokens, inclusive em modo observar. Fora para organizações com ZDR, HIPAA ou CMEK.",
+      "kit": "",
+      "fonte": "https://claude.com/resources/articles/introducing-claude-ship",
+      "planos_confirmado": true
+    },
+    {
+      "id": "meetings",
+      "nome": "Claude Meetings",
+      "oque": "o Claude entra no Google Meet como participante, toma nota, responde e monta doc, quadro ou slides",
+      "planos": [
+        "team",
+        "enterprise"
+      ],
+      "plataformas": [
+        "web",
+        "desktop-mac",
+        "desktop-win"
+      ],
+      "status": "beta; só Google Meet",
+      "problemas": [
+        "reuniao"
+      ],
+      "teste_minutos": 15,
+      "teste": [
+        "Numa reunião interna curta do Google Meet, adicione o Claude (todos veem que ele está lá).",
+        "Peça durante a call um resumo com as decisões e os responsáveis.",
+        "No fim, confira a transcrição e o resumo."
+      ],
+      "serviu_se": "o resumo tinha as decisões e os nomes certos sem você anotar",
+      "cuidado": "avise os participantes. Guarda transcrição, resumo e descrição da tela, não o áudio. Docs e quadros da call grátis até 10/02/2027.",
+      "kit": "",
+      "fonte": "https://support.claude.com/en/articles/18325154-use-claude-meetings",
+      "planos_confirmado": true
+    },
+    {
+      "id": "whiteboards",
+      "nome": "Claude Whiteboards",
+      "oque": "quadro infinito dentro do Claude: você joga as ideias e ele agrupa; vira doc ou apresentação",
+      "planos": [
+        "pro",
+        "max",
+        "ultra",
+        "team",
+        "enterprise"
+      ],
+      "plataformas": [
+        "web",
+        "desktop-mac",
+        "desktop-win"
+      ],
+      "status": "beta",
+      "problemas": [
+        "brainstorm"
+      ],
+      "teste_minutos": 10,
+      "teste": [
+        "Cole 20 ideias soltas (de vídeo, produto ou tarefa) e peça um quadro.",
+        "Peça para agrupar por tema e marcar as 3 mais rápidas de fazer.",
+        "Exporte em PNG ou transforme em documento."
+      ],
+      "serviu_se": "você saiu com 3 próximos passos claros",
+      "cuidado": "não está no plano grátis. Exporta PNG; Lucid, Miro e Zoho por Send to.",
+      "kit": "",
+      "fonte": "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards",
+      "planos_confirmado": true
+    },
+    {
+      "id": "sheets",
+      "nome": "Claude Sheets",
+      "oque": "planilha dentro do Claude: você pede a fórmula em palavras",
+      "planos": [
+        "pro",
+        "max",
+        "ultra",
+        "team",
+        "enterprise"
+      ],
+      "plataformas": [
+        "web",
+        "desktop-mac",
+        "desktop-win"
+      ],
+      "status": "beta",
+      "problemas": [
+        "planilha"
+      ],
+      "teste_minutos": 10,
+      "teste": [
+        "Importe um CSV ou Excel que você usa (sem dado sensível no teste).",
+        "Peça em palavras: some as vendas por mês e marque o mês mais fraco.",
+        "Exporte em .xlsx e abra no seu programa de sempre."
+      ],
+      "serviu_se": "a fórmula saiu certa e você não precisou pesquisar a sintaxe",
+      "cuidado": "sem macros, VBA e Power Query; PDF ainda não. Mais de 500 mil células preenchidas.",
+      "kit": "",
+      "fonte": "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets",
+      "planos_confirmado": true
+    },
+    {
+      "id": "data",
+      "nome": "Claude Data",
+      "oque": "liga no banco de dados (Redshift, BigQuery, ClickHouse) e monta relatório que se atualiza sozinho",
+      "planos": [
+        "pro",
+        "max",
+        "ultra",
+        "team",
+        "enterprise"
+      ],
+      "plataformas": [
+        "web",
+        "desktop-mac",
+        "desktop-win"
+      ],
+      "status": "GA nos planos pagos (era Dashboards); consultas certificadas e compartilhar ao vivo em beta",
+      "problemas": [
+        "dados"
+      ],
+      "teste_minutos": 30,
+      "teste": [
+        "Conecte um banco de TESTE ou só leitura.",
+        "Peça um relatório de uma pergunta só (ex.: pedidos por semana).",
+        "Peça a versão em história (data story) e confira um número na mão."
+      ],
+      "serviu_se": "alguém do time entendeu o número sem te chamar",
+      "cuidado": "use credencial só de leitura. Dado bagunçado vira relatório bagunçado: arrume a planilha antes (Sheets).",
+      "kit": "",
+      "fonte": "https://claude.com/resources/articles/sheets-whiteboards-data",
+      "planos_confirmado": true
+    },
+    {
+      "id": "conectores",
+      "nome": "Conectores interativos",
+      "oque": "a ferramenta de verdade (Notion, Canva, HubSpot, Asana…) abre ao lado do chat, sem trocar de aba",
+      "planos": [
+        "pro",
+        "max",
+        "ultra",
+        "team",
+        "enterprise"
+      ],
+      "plataformas": [
+        "web",
+        "desktop-mac",
+        "desktop-win"
+      ],
+      "status": "disponível (planos não informados na página oficial: confira no seu)",
+      "problemas": [
+        "ferramentas"
+      ],
+      "teste_minutos": 10,
+      "teste": [
+        "Ligue o conector de uma ferramenta que você já usa.",
+        "Peça uma tarefa real nela (ex.: crie a página da reunião de amanhã).",
+        "Edite direto no painel ao lado do chat."
+      ],
+      "serviu_se": "você terminou a tarefa sem abrir a outra aba",
+      "cuidado": "o conector age com a sua conta da ferramenta: confira o que ele pode mudar.",
+      "kit": "",
+      "fonte": "https://claude.com/resources/articles/interactive-connectors-full-tool",
+      "planos_confirmado": false
+    },
+    {
+      "id": "mcp",
+      "nome": "MCP faz 2 anos (skills, tasks, perguntas)",
+      "oque": "o conector traz a própria receita (Skills over MCP), roda tarefa longa em segundo plano (Tasks) e pergunta em vez de inventar (Elicitation)",
+      "planos": [
+        "pro",
+        "max",
+        "ultra",
+        "team"
+      ],
+      "plataformas": [
+        "web",
+        "desktop-mac",
+        "desktop-win",
+        "terminal"
+      ],
+      "status": "Skills over MCP beta público (ligado em Pro/Max/Ultra; Team com admin; Enterprise em breve); Tasks e Elicitation GA (planos não detalhados)",
+      "problemas": [
+        "ferramentas",
+        "automacao"
+      ],
+      "teste_minutos": 15,
+      "teste": [
+        "Escolha um conector que já traga skill (Shopify, HubSpot ou Atlassian).",
+        "Peça uma tarefa sem explicar como: veja se ele carrega a receita antes.",
+        "Peça uma tarefa longa e continue trabalhando enquanto ela roda."
+      ],
+      "serviu_se": "ele usou a ferramenta do jeito certo sem você escrever o passo a passo",
+      "cuidado": "receita de terceiro é instrução: leia o que a skill manda fazer antes de confiar.",
+      "kit": "https://inematds.github.io/mcp2-na-pratica/guia/",
+      "fonte": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/",
+      "planos_confirmado": false
+    },
+    {
+      "id": "codemode",
+      "nome": "Code Mode",
+      "oque": "em vez de chamar ferramenta por ferramenta, o Claude escreve um programa curto que encadeia todas e devolve só o que importa",
+      "planos": [
+        "pro",
+        "max",
+        "ultra",
+        "team",
+        "enterprise"
+      ],
+      "plataformas": [
+        "terminal"
+      ],
+      "status": "experimental, desligado por padrão; o Desktop não usa",
+      "problemas": [
+        "contexto",
+        "custo"
+      ],
+      "teste_minutos": 10,
+      "teste": [
+        "Num terminal de teste: CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude",
+        "Peça uma tarefa que lê muitos arquivos (ex.: liste as funções sem teste deste repositório).",
+        "Compare o contexto usado (/context) com a mesma tarefa sem a variável."
+      ],
+      "serviu_se": "a mesma tarefa usou bem menos contexto",
+      "cuidado": "experimental: o terminal pede confirmação para rodar o código; não ligue em produção.",
+      "kit": "",
+      "fonte": "https://code.claude.com/docs/en/code-mode",
+      "planos_confirmado": false
+    },
+    {
+      "id": "desktop",
+      "nome": "Claude Code no Desktop (painéis e temas)",
+      "oque": "chat, diff, terminal, navegador, arquivos e plano em painéis lado a lado; simulador de iPhone no Mac; 38 fundos animados",
+      "planos": [
+        "pro",
+        "max",
+        "ultra",
+        "team",
+        "enterprise"
+      ],
+      "plataformas": [
+        "desktop-mac",
+        "desktop-win",
+        "desktop-linux"
+      ],
+      "status": "Mac e Windows; Linux em beta",
+      "problemas": [
+        "fluxo-codigo"
+      ],
+      "teste_minutos": 5,
+      "teste": [
+        "Abra a aba Code do Claude Desktop num projeto.",
+        "Arraste o diff e o terminal para o lado do chat; Cmd+/ (ou Ctrl+/) mostra os atalhos.",
+        "Se quiser, instale o plugin de temas e escolha um fundo."
+      ],
+      "serviu_se": "você parou de alternar entre editor, terminal e navegador",
+      "cuidado": "tema é diversão: o som é opcional e só toca se você ligar.",
+      "kit": "",
+      "fonte": "https://code.claude.com/docs/en/desktop",
+      "planos_confirmado": false
+    },
+    {
+      "id": "advisor",
+      "nome": "Advisor (conselheiro)",
+      "oque": "um modelo mais barato trabalha e consulta um mais forte só nos pontos difíceis",
+      "planos": [
+        "pro",
+        "max",
+        "ultra",
+        "team",
+        "enterprise"
+      ],
+      "plataformas": [
+        "terminal",
+        "desktop-mac",
+        "desktop-win",
+        "desktop-linux"
+      ],
+      "status": "disponível; Fable 5.2 pode ser advisor de qualquer executor",
+      "problemas": [
+        "custo",
+        "tarefa-dificil"
+      ],
+      "teste_minutos": 10,
+      "teste": [
+        "No Claude Code, digite /advisor e escolha o conselheiro.",
+        "Rode uma tarefa longa em que o modelo costuma travar.",
+        "Compare resultado e uso com a mesma tarefa sem conselheiro."
+      ],
+      "serviu_se": "destravou a tarefa gastando menos do que o modelo forte sozinho",
+      "cuidado": "o Fable como conselheiro cobra do crédito de uso e pede o seu OK uma vez. A Anthropic diz: o resultado depende da tarefa, teste no seu trabalho.",
+      "kit": "https://inematds.github.io/fable-barato/guia/",
+      "fonte": "https://code.claude.com/docs/en/advisor",
+      "planos_confirmado": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# python3 triagem.py perfil --plano pro --plataforma terminal desktop-linux --problema pr contexto custo && python3 triagem.py triagem   (27/11/2026)
+
+== TESTAR AGORA ==
+  codemode     Code Mode                              resolve contexto, custo e testa em 10 min
+  ship         /ship no Claude Code                   resolve pr e testa em 10 min
+  advisor      Advisor (conselheiro)                  resolve custo e testa em 10 min
+
+== GUARDAR ==
+  desktop      Claude Code no Desktop (painéis e temas) pergunta 2: não resolve um problema seu desta semana
+  mcp          MCP faz 2 anos (skills, tasks, perguntas) pergunta 2: não resolve um problema seu desta semana
+
+== IGNORAR ==
+  ship-equipe  Claude Ship para equipes               pergunta 1: não está no plano pro (team, enterprise)
+  app          Instalar como app                      pergunta 1: não roda em terminal, desktop-linux (desktop-mac, desktop-win)
+  whiteboards  Claude Whiteboards                     pergunta 1: não roda em terminal, desktop-linux (web, desktop-mac, desktop-win)
+  sheets       Claude Sheets                          pergunta 1: não roda em terminal, desktop-linux (web, desktop-mac, desktop-win)
+  conectores   Conectores interativos                 pergunta 1: não roda em terminal, desktop-linux (web, desktop-mac, desktop-win)
+  meetings     Claude Meetings                        pergunta 1: não está no plano pro (team, enterprise)
+  data         Claude Data                            pergunta 1: não roda em terminal, desktop-linux (web, desktop-mac, desktop-win)
+
+Esta semana: codemode, ship, advisor.
+Próximo passo: python3 triagem.py teste codemode
