@@ -10,6 +10,7 @@ Cole no Claude (chat, Desktop ou Claude Code). Troque o que está entre `< >`.
 > 12 novidades pela triagem: (1) está no meu plano e onde eu uso? não → ignorar; plano não confirmado na fonte →
 > conferir; (2) resolve um problema meu desta semana? não → guardar; (3) testa em 10 minutos? sim → testar agora,
 > não → marcar um bloco. No máximo 3 em "testar agora". Me mostre a tabela e o teste de 10 minutos da primeira.
+> Não ligue nem instale nada antes do meu sim. Se não conseguir abrir o link, me diga e eu anexo o ZIP do kit.
 
 ## 2. Conferir se a novidade mudou (antes de testar)
 

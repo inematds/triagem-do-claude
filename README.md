@@ -17,7 +17,7 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/triagem-do
 
 ## Como começar: cole isto no Claude
 
-> Leia o repositório https://github.com/inematds/triagem-do-claude (README, novidades.json e LIMITES.md). Depois me faça três perguntas, uma de cada vez: qual é o meu plano do Claude, onde eu uso (web, Desktop no Mac ou Windows, Linux, terminal) e quais são os 2 ou 3 problemas que mais me atrapalham esta semana. Com as respostas, passe as 12 novidades pela triagem (plano → problema → 10 minutos), no máximo 3 em "testar agora", e me mostre o teste de 10 minutos da primeira.
+> Leia o repositório https://github.com/inematds/triagem-do-claude (README, novidades.json e LIMITES.md). Depois me faça três perguntas, uma de cada vez: qual é o meu plano do Claude, onde eu uso (web, Desktop no Mac ou Windows, Linux, terminal) e quais são os 2 ou 3 problemas que mais me atrapalham esta semana. Com as respostas, passe as 12 novidades pela triagem (plano → problema → 10 minutos), no máximo 3 em "testar agora", e me mostre o teste de 10 minutos da primeira. Não ligue nem instale nada antes do meu sim.
 
 **Precisa instalar algo?** Para o pedido acima, não. O `triagem.py` (opcional) precisa só de Python 3.
 **Onde baixar?** [ZIP do kit](https://github.com/inematds/triagem-do-claude/archive/refs/heads/main.zip) ou `git clone`.

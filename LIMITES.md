@@ -4,7 +4,8 @@
 - `triagem.py`: 18 testes (`python3 -m unittest discover -s tests`), Python 3, sem dependências.
 - Perfil real (plano Pro, terminal no Linux, problemas: PR parado, contexto cheio, limite acabando): das 12, **3 para
   testar agora** (Code Mode, /ship, advisor), 2 para guardar, 7 para ignorar. Saída em `exemplos/perfil-pro-linux.txt`.
-- As 12 URLs oficiais do `novidades.json` responderam 200 em 27/11/2026.
+- As 12 páginas oficiais do `novidades.json` foram lidas (pesquisa web) e responderam 200 em 27/11/2026; /ship e
+  Code Mode conferidos de novo na própria documentação.
 - No Claude Code 2.1.332 desta máquina: o comando `/ship`, o `/advisor` e a variável
   `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE` existem.
 

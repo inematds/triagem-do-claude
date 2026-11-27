@@ -17,7 +17,7 @@ Full guide (landing + step by step): **https://inematds.github.io/triagem-do-cla
 
 ## Getting started: paste this into Claude
 
-> Read the repository https://github.com/inematds/triagem-do-claude (README, novidades.json and LIMITES.md). Then ask me three questions, one at a time: what my Claude plan is, where I use it (web, Desktop on Mac or Windows, Linux, terminal) and which 2 or 3 problems are bothering me the most this week. With my answers, run the 12 new features through the triage (plan → problem → 10 minutes), with at most 3 in "test now", and show me the 10-minute test for the first one.
+> Read the repository https://github.com/inematds/triagem-do-claude (README, novidades.json and LIMITES.md). Then ask me three questions, one at a time: what my Claude plan is, where I use it (web, Desktop on Mac or Windows, Linux, terminal) and which 2 or 3 problems are bothering me the most this week. With my answers, run the 12 new features through the triage (plan → problem → 10 minutes), with at most 3 in "test now", and show me the 10-minute test for the first one. Don't turn on or install anything before I say yes.
 
 **Do you need to install anything?** For the request above, no. `triagem.py` (optional) only needs Python 3.
 **Where to download?** [Kit ZIP](https://github.com/inematds/triagem-do-claude/archive/refs/heads/main.zip) or `git clone`.

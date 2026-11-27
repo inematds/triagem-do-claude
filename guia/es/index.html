@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<!--
+  Guia (ES) do kit "Triagem do Claude" (triagem das novidades). Versões: en/ e es/. Fatos: novidades.json + LIMITES.md (páginas oficiais lidas em 27/11/2026).
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triaje de Claude — deja de probar todo: las 3 novedades que valen tu semana</title>
+<meta name="description" content="Kit gratis de INEMA. Anthropic lanzó doce novedades en Claude en dos semanas. En lugar de probar todo y no usar nada, el triaje de las novedades (tres preguntas) muestra las tres que valen para tu semana.">
+<meta property="og:title" content="Triaje de Claude — el triaje de las novedades">
+<meta property="og:description" content="Doce novedades en Claude en dos semanas. El triaje muestra las tres que valen tu semana. Kit gratis en inema.club, directo en internet.">
+<meta property="og:image" content="https://inematds.github.io/triagem-do-claude/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/triagem-do-claude/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/triagem-do-claude/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/triagem-do-claude/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo do vigia ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:start;margin-top:8px}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#jeitos">El triaje</a><a href="#importantes">Las 12</a><a href="#comecar">En la práctica</a><a href="#video">Videos</a><a href="#prova">Medido</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a href="../">PT</a>
+    <a href="../en/">EN</a>
+    <a class="on" href="./" aria-current="true">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="vigia">Triaje de Claude</span> <span class="esp">El triaje de las novedades</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Anthropic lanzó doce novedades en Claude en dos semanas.</span> <span class="l">Quien intenta probarlo todo termina sin probar nada.</span> <span class="l"><em>El triaje de las novedades te muestra las tres que valen la pena para tu semana.</em></span></span>
+    </h1>
+    <p class="lead">Hoja de cálculo, pizarra blanca, Claude dentro de la reunión, app en la computadora, un comando que lleva el código hasta la revisión y más. Tres preguntas separan lo que es para ti ahora, lo que queda para después y lo que puedes ignorar sin culpa.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-es.jpg" alt="Triaje de Claude — deja de probarlo todo: solo las 3 novedades de tu semana" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar" onclick="var c=document.getElementById('copiar');if(c)c.click()">Copiar el pedido y empezar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#importantes">Ver las 12 novedades</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit gratis y abierto. Sin programar: pegas un pedido en Claude.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Cada novedad con el enlace a la página oficial de Anthropic, leída el 27/11/2026.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido en un perfil real: de las 12, quedaron 3 para probar en la semana.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="Un robot separa tarjetas en tres cajas sobre la mesa, con las demás esparcidas a un lado" width="1100" height="733"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">En una frase</p>
+  <p class="frase"><strong>Quieres usar lo bueno que lanzó Claude, sin gastar la semana leyendo anuncios.</strong> En noviembre de 2026 Anthropic, la empresa que hace Claude, lanzó doce novedades en dos semanas, cada una en un plan y en un lugar diferente. Este kit gratuito incluye:</p>
+  <ul class="tres-j">
+    <li><b>el triaje de las novedades</b>: tres preguntas que te dicen si probar ahora, reservar un bloque, guardar o ignorar;</li>
+    <li><b>las 12 novedades</b> con plan, dónde funciona, la prueba de 10 minutos y el enlace oficial de cada una;</li>
+    <li><b>siete pedidos listos</b> para que Claude haga el triaje contigo y dé seguimiento a lo que sirvió.</li>
+  </ul>
+  <p class="mut">Sirve para quien usa Claude en el navegador, en la aplicación o en la terminal. Máximo tres pruebas por semana: lo demás espera a que aparezca el problema.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quién</p>
+  <h2>Es para ti si…</h2>
+  <div class="publicos">
+    <article class="pub"><img src="../assets/quem-dev.jpg" alt="Un programador en la terminal mira en la pantalla una solicitud de revisión de código lista" loading="lazy" width="760" height="507">
+      <h3>Programas con Claude Code</h3>
+      <p>Solicitud de revisión de código estancada, la memoria de la conversación llenándose, el límite que se acaba antes de que termine la semana. El triaje señala el comando o el ajuste que resuelve lo que te estorba hoy.</p>
+      <p class="usa">Usa: <b>/ship, Code Mode y advisor</b></p></article>
+    <article class="pub"><img src="../assets/quem-equipe.jpg" alt="Equipo en una sala de reuniones con una laptop que muestra notas organizadas" loading="lazy" width="760" height="507">
+      <h3>Trabajas en equipo</h3>
+      <p>Reuniones sin notas, hojas de cálculo que nadie entiende, datos que solo una persona sabe leer. Varias novedades son solo para planes de equipo: el triaje te dice cuáles vale la pena conversar con quien administra.</p>
+      <p class="usa">Usa: <b>Meetings, Sheets, Data y Ship para equipos</b></p></article>
+    <article class="pub"><img src="../assets/quem-curioso.jpg" alt="Persona en casa con la laptop y notas adhesivas de ideas organizadas en la pantalla" loading="lazy" width="760" height="507">
+      <h3>Usas Claude en el día a día</h3>
+      <p>Viste el anuncio, lo guardaste para leerlo después y no lo probaste. El triaje separa lo que existe en tu plan y lo que puedes probar en diez minutos, hoy.</p>
+      <p class="usa">Usa: <b>pizarra blanca, app en la computadora y conectores</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-es.jpg" alt="Doce novedades, tres preguntas, tu plan, tu problema, prueba de 10 minutos y lo que sirvió" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Cómo funciona</p>
+  <h2>De la lista de doce a lo que se queda en tu día a día, en 4 etapas</h2>
+  <p class="sub">Pegas un solo pedido (en En la práctica). Claude hace las preguntas, aplica el triaje y te muestra la primera prueba. ¿Prefieres pegarlos uno por uno? <a href="https://github.com/inematds/triagem-do-claude/blob/main/prompts/PROMPTS.md" target="_blank" rel="noopener">Los 7 pedidos</a>.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Di cómo usas Claude</h3></header>
+      <div class="quem"><span class="tag ia">Claude</span><p>Pregunta, de una en una: tu plan, dónde lo usas (navegador, aplicación en Mac o Windows, Linux, terminal) y los 2 o 3 problemas de esta semana.</p></div>
+      <div class="quem"><span class="tag">Tú</span><p>Respondes en pocas palabras.</p></div>
+      <p class="porque"><span>Por qué</span>La buena novedad es la que resuelve tu problema, no la más comentada.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>El triaje</h3></header>
+      <div class="quem"><span class="tag ia">Claude</span><p>Pasa las doce por las tres preguntas y devuelve una tabla: probar ahora (máximo tres), reservar un bloque, verificar el plan, guardar, ignorar.</p></div>
+      <p class="porque"><span>Por qué</span>Ignorar sin culpa es la mitad de la ganancia: lo que no es para ti sale de tu cabeza.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>La prueba de diez minutos</h3></header>
+      <div class="quem"><span class="tag ia">Claude</span><p>Muestra los tres pasos de la prueba de la primera novedad y qué cuenta como "sirvió".</p></div>
+      <div class="quem"><span class="tag">Tú</span><p>Haces la prueba en un proyecto o archivo de prueba, nunca en lo que está en producción.</p></div>
+      <p class="porque"><span>Por qué</span>Diez minutos dicen más que una hora leyendo sobre ella.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Anota lo que sirvió</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Dices si sirvió o no, con una frase.</p></div>
+      <div class="quem"><span class="tag ia">Claude</span><p>Al final de la semana, en la misma conversación (o en un Proyecto de Claude, que guarda el historial), muestra lo que se queda en tu día a día y lo que entra en el siguiente triaje.</p></div>
+      <p class="porque"><span>Por qué</span>Si no anotas, la próxima semana vuelves a probarlo todo.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== A TRIAGEM ========== -->
+<section id="jeitos"><div class="wrap">
+  <p class="kicker">El triaje</p>
+  <h2>Las tres preguntas que deciden lo que pruebas</h2>
+  <p class="sub">Una novedad a la vez, en orden. La primera que diga "no" decide.</p>
+  <div class="jeitos-l">
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Pregunta 1</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 340" role="img" aria-label="Diagrama de la pregunta 1: una novedad, verifica el plan y dónde funciona; si no está, se ignora por ahora">
+<line class="lnk" x1="30" y1="76" x2="30" y2="268"/>
+<text class="lb" x="46" y="114">¿está en tu plan?</text>
+<text class="lb" x="46" y="224">no está</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">Una novedad</text><text class="s" x="16" y="43">ej.: Claude Meetings</text></g>
+<g class="nd wait" data-dwell="3000" data-checks="plan: Pro|solo Team y Enterprise|no está ✗" data-pref="" transform="translate(30,130)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">Verifica plan y lugar</text><text class="s" x="16" y="43">navegador, Mac, Windows, terminal</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">Ignorar por ahora</text><text class="s" x="16" y="43">sin culpa, sin leer el anuncio</text></g>
+<text class="ping" x="180" y="326" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Pregunta 1</p>
+      <h3>¿Está en tu plan y donde usas Claude?</h3>
+      <p class="bom">Si no está, ignórala por ahora.</p>
+      <p>Muchas novedades son solo para planes de equipo (Team y Enterprise), otras solo para planes de pago, otras solo en la aplicación de Mac y Windows, otras solo en la terminal, la pantalla de texto donde se ejecuta Claude Code. Esta pregunta por sí sola ya recorta la mitad de la lista.</p>
+      <p>Cuando la página oficial no indica el plan, el triaje no descarta a ciegas: responde <b>verificar el plan</b>.</p>
+      <p class="analogia"><b>Como en el día a día:</b> el menú del restaurante. Si un plato no se sirve en tu sucursal, ni lees la descripción.</p>
+      <ul class="chips"><li>no está: ignorar</li><li>la fuente no lo dice: verificar el plan</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Pregunta 2</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 340" role="img" aria-label="Diagrama de la pregunta 2: ¿la novedad resuelve un problema de esta semana? Si no, se guarda para cuando aparezca el problema">
+<line class="lnk" x1="30" y1="76" x2="30" y2="268"/>
+<text class="lb" x="46" y="114">¿resuelve algo tuyo?</text>
+<text class="lb" x="46" y="224">no resuelve ahora</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">Una novedad</text><text class="s" x="16" y="43">ej.: pizarra blanca</text></g>
+<g class="nd wait" data-dwell="3000" data-checks="¿revisión estancada?|¿límite por acabarse?|¿ideas sueltas? no ✗" data-pref="" transform="translate(30,130)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">Compara con tus problemas</text><text class="s" x="16" y="43">los 2 o 3 de esta semana</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">Guardar</text><text class="s" x="16" y="43">vuelve cuando aparezca el problema</text></g>
+<text class="ping" x="180" y="326" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Pregunta 2</p>
+      <h3>¿Resuelve un problema tuyo de esta semana?</h3>
+      <p class="bom">Si no lo resuelve, guárdala: vuelve cuando aparezca el problema.</p>
+      <p>Aquí cambias la pregunta. No es "qué hay de nuevo", es "qué me está estorbando". ¿Solicitud de revisión de código estancada? El /ship. ¿La memoria de la conversación se llena demasiado rápido? El Code Mode. ¿El modelo se traba en una tarea difícil? El advisor. ¿Cambias de pestaña todo el tiempo? Los conectores interactivos.</p>
+      <p class="analogia"><b>Como en el día a día:</b> el botiquín. No tomas el jarabe porque es nuevo; lo tomas cuando aparece la tos.</p>
+      <ul class="chips"><li>resuelve: pasa a la pregunta 3</li><li>no resuelve: guardar</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Pregunta 3</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 340" role="img" aria-label="Diagrama de la pregunta 3: ¿la prueba cabe en diez minutos? Si cabe, se prueba ahora; si no, se reserva un bloque en la agenda">
+<line class="lnk" x1="30" y1="76" x2="30" y2="268"/>
+<text class="lb" x="46" y="114">¿cabe en 10 minutos?</text>
+<text class="lb" x="46" y="224">cabe</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">Una novedad que sirve</text><text class="s" x="16" y="43">ej.: /ship</text></g>
+<g class="nd wait" data-dwell="3000" data-checks="3 pasos|10 min ✓|máximo 3 en la semana" data-pref="" transform="translate(30,130)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">Mide la prueba</text><text class="s" x="16" y="43">los 3 pasos del kit</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">Probar ahora</text><text class="s" x="16" y="43">hoy, en un proyecto de prueba</text></g>
+<text class="ping" x="180" y="326" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Pregunta 3</p>
+      <h3>¿Se puede probar en diez minutos?</h3>
+      <p class="bom">Si se puede, pruébala ahora. Si no, reserva un bloque en la agenda.</p>
+      <p>Una novedad que requiere una base de datos conectada o una reunión programada lleva más tiempo: va a la agenda, no al "algún día la veo". Y una regla: máximo tres pruebas por semana. Lo demás pasa a la agenda.</p>
+      <p class="analogia"><b>Como en el día a día:</b> probarse ropa. Una camiseta te la pruebas en el momento; para un traje agendas el ajuste.</p>
+      <ul class="chips"><li>hasta 10 min: probar ahora</li><li>más que eso: reservar un bloque</li><li>máximo 3 por semana</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>Probar ahora</th><th>Reservar un bloque</th><th>Guardar</th><th>Ignorar</th></tr></thead>
+    <tbody>
+      <tr><th>Cuándo</th><td>está en el plan, resuelve un problema tuyo y se prueba en 10 min</td><td>resuelve, pero la prueba lleva más tiempo</td><td>está en el plan, pero no resuelve nada tuyo ahora</td><td>no está en tu plan o donde lo usas</td></tr>
+      <tr><th>Qué hacer</th><td>la prueba de 10 minutos, hoy</td><td>un horario en la agenda de la semana</td><td>nada: vuelve en el siguiente triaje</td><td>nada, sin culpa</td></tr>
+      <tr><th>Ejemplo (perfil Pro, terminal en Linux)</th><td>/ship, Code Mode, advisor</td><td>—</td><td>Claude Code en la aplicación, MCP</td><td>Meetings, Sheets, pizarra blanca y 4 más</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sub">Quinta salida: <b>verificar el plan</b>, cuando la página oficial no dice en qué planes existe la novedad y esta resuelve un problema tuyo. Antes de probar, mira en tu Claude si aparece.</p>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Cuestiones importantes</p>
+  <h2>Cuatro cosas que debes saber antes de probar</h2>
+
+  <div class="questao" id="doze">
+  <h3 class="q-tit"><span>1</span>¿Cuáles son las doce y dónde funciona cada una?</h3>
+  <p class="sub">Situación al 27/11/2026, según las páginas oficiales. "Beta" quiere decir en pruebas: puede cambiar.</p>
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>Novedad</th><th>Qué hace, en una línea</th><th>Dónde / plan</th></tr></thead>
+    <tbody>
+      <tr><th>Instalar como app</th><td>la página que hace Claude se convierte en una aplicación en la computadora, con ícono y avisos</td><td>Mac y Windows, todos los planes, beta</td></tr>
+      <tr><th>/ship</th><td>un comando de Claude Code (el Claude que programa en tu proyecto) lleva el cambio hasta la solicitud de revisión en GitHub, el sitio donde está el código, revisa, corrige y vigila hasta por 7 días; el "aceptar" final sigue siendo tuyo</td><td>Claude Code 2.1.330 o más reciente</td></tr>
+      <tr><th>Ship para equipos</th><td>revisión de código automática, un asistente que corrige pruebas rotas y aprobación solo de lo que permite la regla del equipo</td><td>Team y Enterprise, GitHub, se cobra aparte</td></tr>
+      <tr><th>Claude Meetings</th><td>Claude entra en la llamada de Google Meet, toma notas y arma un documento o una pizarra</td><td>Team y Enterprise, beta</td></tr>
+      <tr><th>Whiteboards</th><td>pizarra blanca infinita: lanzas las ideas y él las agrupa</td><td>planes de pago, beta</td></tr>
+      <tr><th>Sheets</th><td>hoja de cálculo dentro de Claude, con la fórmula pedida en palabras</td><td>planes de pago, beta</td></tr>
+      <tr><th>Claude Data</th><td>se conecta a la base de datos de la empresa y arma un informe que se actualiza solo</td><td>planes de pago</td></tr>
+      <tr><th>Conectores interactivos</th><td>la herramienta real (Notion, Canva, HubSpot…) se abre al lado del chat</td><td>la página oficial no indica los planes</td></tr>
+      <tr><th>Conectores con receta (MCP)</th><td>MCP es el estándar que conecta Claude con otras herramientas; ahora el conector trae su propia receta de uso, ejecuta tareas largas en segundo plano y pregunta en lugar de inventar</td><td>recetas: Pro, Max y Ultra; Team con quien administra</td></tr>
+      <tr><th>Code Mode</th><td>Claude escribe un programa corto que usa varias herramientas a la vez y devuelve solo lo que importa</td><td>solo en la terminal, experimental</td></tr>
+      <tr><th>Claude Code en la aplicación</th><td>conversación, cambios, terminal y navegador lado a lado; 38 fondos animados</td><td>Mac y Windows; Linux en pruebas</td></tr>
+      <tr><th>Advisor</th><td>un modelo más barato trabaja y llama a uno más potente solo en la parte difícil</td><td>Claude Code; con Fable (el modelo más potente) como consejero, se descuenta del crédito de uso, el saldo que se paga aparte del plan</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="analogia"><b>Como en el día a día:</b> la lista de lanzamientos de la tienda. Miras todo el escaparate una vez, pero solo te llevas lo que cabe en tu bolsillo y resuelve algo en casa.</p>
+  </div>
+
+  <div class="questao" id="fonte">
+  <h3 class="q-tit"><span>2</span>Mucho de lo que circula no está en la página oficial</h3>
+  <p class="sub">Los videos y publicaciones sobre estas novedades traen cifras y promesas que la página de Anthropic no confirma.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Ejemplos que el kit no repite</h3>
+      <ul class="lista">
+        <li><div><strong>Reinicio general del límite hasta el 10/12</strong><span>lo oficial son solo renovaciones del uso del modelo Fable, en las ofertas de lanzamiento.</span></div></li>
+        <li><div><strong>Reunión de 8 horas y resumen por correo</strong><span>no está en la página de Meetings.</span></div></li>
+        <li><div><strong>Code Mode "75 veces más barato"</strong><span>la documentación no incluye esa cifra.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>La regla del kit</h3>
+      <p>Cada novedad tiene el enlace a la página oficial, con la fecha en que se leyó. Antes de probar, el pedido 2 del kit hace que Claude abra la página y diga qué cambió. En caso de duda, manda la fuente.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como en el día a día:</b> el prospecto del medicamento. El vecino dice que lo cura todo; el prospecto dice para qué sirve.</p>
+  </div>
+
+  <div class="questao" id="custo">
+  <h3 class="q-tit"><span>3</span>¿Cuánto cuesta probar?</h3>
+  <p class="sub">El kit es gratis. Las novedades usan tu plan de Claude, y algunas se cobran aparte.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Se cobra aparte</h3>
+      <ul class="lista">
+        <li><div><strong>Ship para equipos</strong><span>se cobra por uso, incluso en el modo de solo observar.</span></div></li>
+        <li><div><strong>Advisor con Fable</strong><span>se descuenta del crédito de uso y pide tu visto bueno una vez.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>Cuenta para el límite del plan</h3>
+      <p>La app instalada, cada vez que le pide algo a Claude. Lo demás entra en el uso normal de tu plan.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como en el día a día:</b> el plan del celular. Navegar está incluido; la llamada internacional llega en la factura aparte.</p>
+  </div>
+
+  <div class="questao" id="seguro">
+  <h3 class="q-tit"><span>4</span>Probar sin estropear nada</h3>
+  <p class="sub">Algunas novedades actúan con tus permisos: publican código, entran en reuniones, leen la base de datos.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>El cuidado con cada una</h3>
+      <ul class="lista">
+        <li><div><strong>/ship</strong><span>actúa con tu acceso a GitHub: la primera prueba, en un proyecto de prueba.</span></div></li>
+        <li><div><strong>Meetings</strong><span>avisa a quienes están en la llamada; guarda la transcripción, no el audio.</span></div></li>
+        <li><div><strong>Claude Data</strong><span>conéctalo con un acceso de solo lectura.</span></div></li>
+        <li><div><strong>App instalada</strong><span>Anthropic no la revisa: acceso total solo para una app que hayas hecho tú.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>La regla del kit</h3>
+      <p>Toda prueba de diez minutos se hace en un proyecto, archivo o reunión de prueba. Lo experimental, como el Code Mode, nunca va directo al trabajo de verdad.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como en el día a día:</b> la prueba de manejo. Conduces el auto nuevo por la cuadra antes de salir a la carretera con la familia.</p>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE INSTALAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de instalar</p>
+  <h2>Lo que necesitas tener y lo que el kit no promete</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Necesitas</h3>
+      <ul class="lista sim">
+        <li><div><strong>Una cuenta de Claude.</strong><span>Cualquier plan; el triaje te dice lo que existe en el tuyo.</span></div></li>
+        <li><div><strong>Los 2 o 3 problemas de tu semana.</strong><span>De ellos sale lo que vale la pena probar.</span></div></li>
+        <li><div><strong>Diez minutos por prueba.</strong><span>En un proyecto o archivo de prueba.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>El kit no promete</h3>
+      <ul class="lista">
+        <li><div><strong>Que la lista siga igual.</strong><span>Lo que está en beta cambia; el kit incluye la fecha y el enlace para verificar.</span></div></li>
+        <li><div><strong>Haberlo probado todo.</strong><span>Varias novedades son de equipo o de Mac y Windows; lo que se probó y lo que no está en Medido.</span></div></li>
+        <li><div><strong>Activar nada por ti.</strong><span>Quien activa, da permiso y decide eres tú.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== COMEÇAR ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">En la práctica</p>
+  <h2>Para empezar, pega este pedido en Claude</h2>
+  <ol class="tres">
+    <li><p>Abre Claude (navegador, aplicación o Claude Code) y empieza una conversación nueva.</p></li>
+    <li><p>Pega el pedido. Claude lee el kit y te hace tres preguntas: plan, dónde lo usas y los problemas de la semana.</p></li>
+    <li><p>Te muestra la tabla del triaje y la prueba de diez minutos de la primera. Haz solo esa hoy.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>El texto es para Claude. No necesitas entenderlo, solo copiarlo.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar el pedido</span></button>
+    </div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/triagem-do-claude (README, novidades.json y LIMITES.md). Después hazme tres preguntas, de una en una: cuál es mi plan de Claude, dónde lo uso (web, Desktop en Mac o Windows, Linux, terminal) y cuáles son los 2 o 3 problemas que más me estorban esta semana. Con las respuestas, pasa las 12 novedades por el triaje: (1) ¿está en mi plan y donde lo uso? no → ignorar; plan no confirmado en la fuente → verificar; (2) ¿resuelve un problema mío de esta semana? no → guardar; (3) ¿se prueba en 10 minutos? sí → probar ahora, no → reservar un bloque. Máximo 3 en "probar ahora". Muéstrame la tabla y la prueba de 10 minutos de la primera. No actives ni instales nada antes de mi sí. Si no puedes abrir el enlace, dímelo y adjunto el ZIP del kit.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>¿Solo quieres entender, sin instalar?</h3><p class="mut">Lee <a href="#jeitos">las tres preguntas</a> y la <a href="#doze">tabla de las doce</a>. O pega el pedido y detente en la tabla: Claude no activa nada antes de tu sí.</p></div>
+    <div class="bloco"><h3>¿Dónde descargarlo?</h3><p class="mut">No hay instalador: el triaje ocurre en la conversación con Claude. El kit son los pedidos, la lista de las doce con las fuentes y una herramienta opcional. <a href="https://github.com/inematds/triagem-do-claude/archive/refs/heads/main.zip">Descarga el ZIP del kit</a> o mira el <a href="https://github.com/inematds/triagem-do-claude" target="_blank" rel="noopener">repositorio</a>.</p></div>
+    <div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">La herramienta de triaje, los comandos, las pruebas y la lista completa con las fuentes están en el <a href="https://github.com/inematds/triagem-do-claude/blob/main/README.es.md#instalación-técnica" target="_blank" rel="noopener">README</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VÍDEOS ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Videos</p>
+  <h2>Entiéndelo en pocos minutos</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="sub">El video de este kit se está produciendo y se agregará aquí en cuanto se publique. Mientras tanto, mira <a href="#jeitos">las tres preguntas</a> animadas.</p>
+</div></section>
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p>
+  <h2>Lo que se probó y lo que no</h2>
+  <div class="numeros">
+    <div class="numero"><b>12 → 3</b><span>perfil real (plan Pro, terminal en Linux, revisión de código estancada, memoria de la conversación llena, límite por acabarse): 3 para probar, 2 para guardar, 7 para ignorar.</span></div>
+    <div class="numero"><b>18 de 18</b><span>pruebas automáticas aprobadas en la herramienta de triaje del kit.</span></div>
+    <div class="numero"><b>12 de 12</b><span>páginas oficiales verificadas el 27/11/2026 (leídas y respondiendo); cada novedad tiene la suya.</span></div>
+    <div class="numero"><b>No probado</b><span>el /ship de principio a fin, el Code Mode activado y las novedades de equipo o de Mac y Windows: solo según la documentación oficial. El comando /ship, el advisor y el interruptor del Code Mode existen en el Claude Code 2.1.332 de la máquina del kit.</span></div>
+  </div>
+  <p class="sub">Todo lo que la página dice sobre planes y lugares viene de las páginas oficiales de Anthropic, leídas el 27/11/2026. Está en pruebas: verifica antes de decidir.</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Preguntas</p>
+  <h2>Preguntas antes de empezar</h2>
+  <div class="faq">
+    <details><summary>¿Necesito programar?</summary><p>No. Pegas el pedido y respondes tres preguntas. Algunas novedades son para quienes programan, y el triaje lo muestra ya en la pregunta 1.</p></details>
+    <details><summary>Uso el plan gratis. ¿Me sirve?</summary><p>Sirve para saber qué es tuyo: instalar como app existe en todos los planes, en la aplicación de Claude para Mac o Windows, y algunos elementos dependen de un plan que la página oficial no indica (el triaje manda a verificarlo). Lo demás lo ignoras sin culpa.</p></details>
+    <details><summary>¿Por qué solo tres pruebas por semana?</summary><p>Porque una prueba sin tiempo se queda en anuncio leído. Tres caben en una semana de trabajo; lo demás espera a que aparezca el problema.</p></details>
+    <details><summary>¿Y cuando salga una novedad nueva?</summary><p>La lista tiene fecha. Cuando Anthropic lance más, el kit se actualiza y vuelves a hacer el triaje con los problemas de la semana.</p></details>
+    <details><summary>¿Qué es el "/ship" que aparece tanto?</summary><p>Un comando de Claude Code, el Claude que trabaja en tu proyecto de programación. Junta los cambios, abre la solicitud de revisión en GitHub, revisa, corrige lo que falle y se mantiene atento hasta por siete días. Aceptar el cambio sigue en tus manos.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>Y tú: ¿qué problema de tu semana resuelve una de estas novedades?</h2>
+  <p>Ven a contarlo y a ver otros kits gratis en <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, directo en internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Ir al pedido</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Triaje de Claude — el triaje de las novedades · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/triagem-do-claude" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
+<script>
+(function(){
+  /* tema: sai do topo e vai para o rodapé */
+  var K='triagem-do-claude-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Tema oscuro' : 'Tema claro'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido: cópia direta primeiro (funciona com a página aberta como arquivo), depois a área de transferência */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copiado'; av.textContent='Pedido copiado.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Selecciona el texto y copia'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);   /* se o navegador não responder, deixa o texto selecionado */
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* Diagramas: um único loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOVE=650, PAUSA_FIM=1600;
+  var LBL={pausar:'Pausar',repetir:'Repetir'};
+  var diags=[].slice.call(document.querySelectorAll('[data-diag]')).map(function(el){
+    var svg=el.querySelector('svg'),nds=[].slice.call(svg.querySelectorAll('.nd')),tok=svg.querySelector('.tok'),ring=svg.querySelector('.ring'),ping=svg.querySelector('[data-ping]'),btn=el.querySelector('[data-btn]');
+    var pts=nds.map(function(n){var m=/translate\(([\d.]+),([\d.]+)\)/.exec(n.getAttribute('transform'));return{x:+m[1],y:+m[2]+28,dw:+(n.getAttribute('data-dwell')||900),ck:(n.getAttribute('data-checks')||'').split('|').filter(Boolean),pref:n.getAttribute('data-pref')||''}});
+    var tl=[],acc=0;pts.forEach(function(p,i){if(i>0){tl.push({k:'m',a:i-1,b:i,t0:acc,t1:acc+MOVE});acc+=MOVE}tl.push({k:'d',i:i,t0:acc,t1:acc+p.dw});acc+=p.dw});
+    var d={el:el,nds:nds,tok:tok,ring:ring,ping:ping,btn:btn,pts:pts,tl:tl,total:acc+PAUSA_FIM,t:0,vis:false,play:!reduz,fim:false};
+    btn.onclick=function(){if(d.fim||reduz){d.t=0;d.fim=false;d.play=true}else d.play=!d.play;btn.textContent=d.play?LBL.pausar:LBL.repetir;if(reduz&&d.play)reduzFinal(d,true);kick()};
+    if(reduz){btn.textContent=LBL.repetir;reduzFinal(d)}else desenha(d,0);
+    return d});
+  function reduzFinal(d,toca){if(toca){d.play=true;return}var p=d.pts[d.pts.length-1];d.nds.forEach(function(n){n.classList.add('on')});d.tok.setAttribute('cx',p.x);d.tok.setAttribute('cy',p.y);d.ping.textContent='';d.play=false}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function desenha(d,t){
+    var seg=null;for(var i=0;i<d.tl.length;i++){if(t>=d.tl[i].t0&&t<d.tl[i].t1){seg=d.tl[i];break}}
+    var x,y,ativo,txt='',anel=0;
+    if(!seg){var p=d.pts[d.pts.length-1];x=p.x;y=p.y;ativo=d.pts.length-1}
+    else if(seg.k==='m'){var a=d.pts[seg.a],b=d.pts[seg.b],f=ease((t-seg.t0)/(seg.t1-seg.t0));x=a.x;y=a.y+(b.y-a.y)*f;ativo=seg.a}
+    else{var q=d.pts[seg.i];x=q.x;y=q.y;ativo=seg.i;if(q.ck.length){var fr=(t-seg.t0)/(seg.t1-seg.t0),k=Math.min(q.ck.length-1,Math.floor(fr*q.ck.length));txt=q.pref+' '+q.ck[k];anel=(fr*q.ck.length)%1}}
+    d.nds.forEach(function(n,j){n.classList.toggle('on',j<=ativo)});
+    d.tok.setAttribute('cx',x);d.tok.setAttribute('cy',y);
+    d.ring.setAttribute('cx',x);d.ring.setAttribute('cy',y);d.ring.setAttribute('r',10+anel*22);d.ring.style.opacity=anel?(1-anel)*.8:0;
+    d.ping.textContent=txt;
+  }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){diags.forEach(function(d){if(d.el===e.target)d.vis=e.isIntersecting})});kick()},{threshold:.15}):null;
+  diags.forEach(function(d){if(io)io.observe(d.el);else d.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&diags.some(function(d){return d.vis&&d.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult);ult=now;var algum=false;
+    diags.forEach(function(d){if(!d.vis||!d.play)return;algum=true;d.t+=dt;if(d.t>=d.total){d.t=0}desenha(d,d.t)});
+    if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
