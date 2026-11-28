@@ -15,6 +15,8 @@ que te sirven **esta semana**, con la prueba de 10 minutos de cada una y el enla
 
 Guía completa (landing + paso a paso): **https://inematds.github.io/triagem-do-claude/guia/es/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=SG6WXTDJ8Ds
+
 ## Cómo empezar: pega esto en Claude
 
 > Lee el repositorio https://github.com/inematds/triagem-do-claude (README, novidades.json y LIMITES.md). Después hazme tres preguntas, una a la vez: cuál es mi plan de Claude, dónde lo uso (web, Desktop en Mac o Windows, Linux, terminal) y cuáles son los 2 o 3 problemas que más me estorban esta semana. Con las respuestas, pasa las 12 novedades por el triaje (plan → problema → 10 minutos), con un máximo de 3 en "probar ahora", y muéstrame la prueba de 10 minutos de la primera. No actives ni instales nada antes de mi sí.

@@ -7,3 +7,5 @@
 - Vídeos (fila do x3, lives4), via vigia continua: 16:9 `triagem-l4-lives4` (v3 msg 1335), 9:16 `triagem-l4s-lives4`
   (msg 1336), links (embed no guia, card de vídeo, resposta no tópico CCODE) `triagem-links` (msg 1337).
   Pastas: `~/projetos/output/explica-PMnxDlD7mVw-{l4,l4s}`.
+
+🎬 Vídeo: https://www.youtube.com/watch?v=SG6WXTDJ8Ds
