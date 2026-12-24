@@ -55,6 +55,33 @@ Regra: no máximo **3 testes por semana**.
 | desktop | Claude Code no Desktop: painéis e temas | Mac, Windows; Linux beta |
 | advisor | Advisor (conselheiro) | Claude Code; Fable cobra do crédito de uso |
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Você precisa de uma conta do Claude, em qualquer plano, e os pedidos gastam o limite dela. Algumas novidades só existem em plano pago, e duas podem cobrar por uso: o conselheiro com o Fable e o Ship para equipes. Confira o preço no site oficial.
+
+- **🧠 IA:** O Claude faz a triagem com você, confere se a novidade mudou, ajuda nos testes e revisa a semana. Tudo isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O triagem.py é opcional e roda no seu computador só com Python 3. Ele separa as novidades, mostra os testes e guarda os resultados sem usar IA.
+- **🔌 Serviço externo:** O kit não chama API nem pede chave. Se você testar o Ship para equipes, ele cobra por tokens, até em modo observar. O Fable como conselheiro cobra do crédito de uso.
+
+## O que vem no kit
+
+Este kit serve para você escolher, entre 12 novidades do Claude, até três que valem um teste nesta semana e deixar o resto para depois. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Catálogo das 12 novidades](novidades.json)**: reúne, de cada novidade, os planos, onde funciona, o passo a passo do teste, o cuidado e o link oficial.
+- **[Pedido da triagem](prompts/PROMPTS.md)**: faz o Claude perguntar seu plano, onde você usa e seus problemas, e separar o que testar do que pode esperar.
+- **[Pedidos para testar e revisar](prompts/PROMPTS.md)**: ajudam a conferir se a novidade mudou, a fazer cinco dos testes e a decidir no fim da semana o que fica.
+- **[Programa da triagem](triagem.py)**: cruza seu perfil com o catálogo e mostra o que testar, agendar, conferir, guardar ou ignorar, com o motivo.
+- **[Roteiro de cada teste](triagem.py)**: mostra na tela os passos do teste da novidade escolhida, como saber se serviu e o cuidado a tomar.
+- **[Registro dos seus testes](triagem.py)**: guarda o resultado e a nota que você informa e lista o que já testou e o que serviu.
+
+**O que vem junto**
+
+- **[Exemplo de triagem pronta](exemplos/perfil-pro-linux.txt)**: mostra o resultado para quem usa o plano Pro no terminal do Linux: três para testar, duas para guardar e sete para ignorar.
+- **[O que foi e o que não foi testado](LIMITES.md)**: separa o que foi testado do que só foi lido na página oficial e lista boatos que ela não confirma.
+- **[Testes do programa](tests/test_triagem.py)**: conferem, com 18 verificações automáticas, o catálogo, as regras da triagem e o registro dos resultados.
+
 ## O processo, do início ao fim
 
 | # | Passo | Comando / onde | Quem |

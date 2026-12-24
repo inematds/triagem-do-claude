@@ -362,7 +362,7 @@
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Sections">
-    <a href="#jeitos">The triage</a><a href="#importantes">The 12</a><a href="#comecar">In practice</a><a href="#video">Videos</a><a href="#prova">Measured</a>
+    <a href="#jeitos">The triage</a><a href="#importantes">The 12</a><a href="#kit">What’s in the kit</a><a href="#comecar">In practice</a><a href="#video">Videos</a><a href="#prova">Measured</a>
   </nav>
   <span class="lang" aria-label="Language">
     <a href="../">PT</a>
@@ -400,7 +400,7 @@
 
 <!-- ========== EM UMA FRASE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
-  <p class="kicker">In one sentence</p>
+  <p class="kicker">What this kit is for</p>
   <p class="frase"><strong>You want to use the good things Claude has released, without spending the week reading announcements.</strong> In November 2026 Anthropic, the company that makes Claude, released twelve new things in two weeks, each on a different plan and in a different place. This free kit brings you:</p>
   <ul class="tres-j">
     <li><b>triage for what's new</b>: three questions that tell you to test now, book a time block, save for later or ignore;</li>
@@ -653,6 +653,28 @@
 </div></section>
 
 <!-- ========== ANTES DE INSTALAR ========== -->
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free. You need a Claude account, on any plan, and your requests use up its limit. Some of the new things only exist on a paid plan, and two can charge for usage: the advisor with Fable and Ship for teams. Check the price on the official site.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>Claude does the triage with you, checks whether the new thing has changed, helps with the tests and reviews the week. All of this uses up your plan's limit.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>triagem.py is optional and runs on your computer with just Python 3. It sorts the new things, shows the tests and saves the results without using AI.</p></div>
+<div class="cu-c"><h3>🔌 External service</h3><p>The kit doesn't call an API or ask for a key. If you test Ship for teams, it charges per token, even in observe mode. Fable as the advisor charges against your usage credit.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Do the triage by talking with Claude</td><td data-l="Who does it">🧠 Claude</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model of the open session</td></tr>
+<tr><td data-l="Step">Or do the triage on your computer, with your plan and your problems</td><td data-l="Who does it">⚙️ triagem.py</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+<tr><td data-l="Step">Check on the official page whether the new thing has changed</td><td data-l="Who does it">🧠 Claude</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model of the open session</td></tr>
+<tr><td data-l="Step">Run the test for the new thing you chose</td><td data-l="Who does it">🧠 Claude and you</td><td data-l="What it uses">your plan's limit; some charge for usage</td><td data-l="Where to change the model">the model of the open session</td></tr>
+<tr><td data-l="Step">Test the advisor on a hard task, if it makes it into your triage</td><td data-l="Who does it">🧠 Claude</td><td data-l="What it uses">your plan's limit; with Fable, it can charge for usage</td><td data-l="Where to change the model"><code>/advisor</code></td></tr>
+<tr><td data-l="Step">Note what was useful and see the report</td><td data-l="Who does it">⚙️ triagem.py</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+<tr><td data-l="Step">Review the week and decide what stays</td><td data-l="Who does it">🧠 Claude</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model of the open session</td></tr>
+</table></div>
+<p class="cu-n">The plans and billing notices are in novidades.json, read from the official pages on November 27, 2026. Long tasks and repeated tests for comparison use up more of your limit.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
   <p class="kicker">Before installing</p>
   <h2>What you need, and what the kit doesn't promise</h2>
@@ -677,6 +699,33 @@
 </div></section>
 
 <!-- ========== COMEÇAR ========== -->
+<section id="kit"><div class="wrap">
+<p class="kicker">What’s in the kit</p>
+<h2>Everything you get, in one list</h2>
+<p class="sub">This kit helps you choose, out of 12 new things in Claude, up to three that are worth testing this week and leave the rest for later. You get everything in the list below. It's free: you paste the prompts into Claude, with nothing to install besides Claude itself; the program is optional, runs on your computer and requires Python 3.</p>
+<div class="duas">
+<div class="bloco">
+<h3>The main pieces</h3>
+<ul class="lista sim">
+<li><div><strong>Catalog of the 12 new things</strong><span>gathers, for each new thing, the plans, where it works, the step-by-step test, the caution and the official link.</span></div></li>
+<li><div><strong>Triage prompt (in Portuguese)</strong><span>gets Claude to ask about your plan, where you use it and your problems, and to separate what to test from what can wait.</span></div></li>
+<li><div><strong>Prompts for testing and reviewing (in Portuguese)</strong><span>help you check whether a new thing has changed, run five of the tests and decide at the end of the week what stays.</span></div></li>
+<li><div><strong>Triage program</strong><span>matches your profile against the catalog and shows what to test, book, check, save or ignore, with the reason.</span></div></li>
+<li><div><strong>Script for each test</strong><span>shows on screen the steps for testing the new thing you chose, how to tell if it was useful and the caution to take.</span></div></li>
+<li><div><strong>Log of your tests</strong><span>keeps the result and the note you enter and lists what you have already tested and what was useful.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What comes with it</h3>
+<ul class="lista sim">
+<li><div><strong>Example of a finished triage</strong><span>shows the result for someone on the Pro plan in the Linux terminal: three to test, two to save for later and seven to ignore.</span></div></li>
+<li><div><strong>What was and wasn't tested (in Portuguese)</strong><span>separates what was tested from what was only read on the official page and lists rumors the page doesn't confirm.</span></div></li>
+<li><div><strong>Program tests</strong><span>check, with 18 automated checks, the catalog, the triage rules and the log of results.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">In practice</p>
   <h2>To get started, paste this prompt into Claude</h2>

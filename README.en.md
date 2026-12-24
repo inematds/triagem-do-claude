@@ -55,6 +55,33 @@ Rule: at most **3 tests per week**.
 | desktop | Claude Code on Desktop: panes and themes | Mac, Windows; Linux beta |
 | advisor | Advisor | Claude Code; Fable is charged to usage credit |
 
+## How much it costs
+
+The guide and the kit are free. You need a Claude account, on any plan, and your requests use up its limit. Some of the new things only exist on a paid plan, and two can charge for usage: the advisor with Fable and Ship for teams. Check the price on the official site.
+
+- **🧠 AI:** Claude does the triage with you, checks whether the new thing has changed, helps with the tests and reviews the week. All of this uses up your plan's limit.
+- **⚙️ Software, no AI:** triagem.py is optional and runs on your computer with just Python 3. It sorts the new things, shows the tests and saves the results without using AI.
+- **🔌 External service:** The kit doesn't call an API or ask for a key. If you test Ship for teams, it charges per token, even in observe mode. Fable as the advisor charges against your usage credit.
+
+## What’s in the kit
+
+This kit helps you choose, out of 12 new things in Claude, up to three that are worth testing this week and leave the rest for later. Here’s what you get:
+
+**The main pieces**
+
+- **[Catalog of the 12 new things](novidades.json)**: gathers, for each new thing, the plans, where it works, the step-by-step test, the caution and the official link.
+- **[Triage prompt (in Portuguese)](prompts/PROMPTS.md)**: gets Claude to ask about your plan, where you use it and your problems, and to separate what to test from what can wait.
+- **[Prompts for testing and reviewing (in Portuguese)](prompts/PROMPTS.md)**: help you check whether a new thing has changed, run five of the tests and decide at the end of the week what stays.
+- **[Triage program](triagem.py)**: matches your profile against the catalog and shows what to test, book, check, save or ignore, with the reason.
+- **[Script for each test](triagem.py)**: shows on screen the steps for testing the new thing you chose, how to tell if it was useful and the caution to take.
+- **[Log of your tests](triagem.py)**: keeps the result and the note you enter and lists what you have already tested and what was useful.
+
+**What comes with it**
+
+- **[Example of a finished triage](exemplos/perfil-pro-linux.txt)**: shows the result for someone on the Pro plan in the Linux terminal: three to test, two to save for later and seven to ignore.
+- **[What was and wasn't tested (in Portuguese)](LIMITES.md)**: separates what was tested from what was only read on the official page and lists rumors the page doesn't confirm.
+- **[Program tests](tests/test_triagem.py)**: check, with 18 automated checks, the catalog, the triage rules and the log of results.
+
 ## The process, from start to finish
 
 | # | Step | Command / where | Who |

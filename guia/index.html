@@ -362,7 +362,7 @@
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Seções">
-    <a href="#jeitos">A triagem</a><a href="#importantes">As 12</a><a href="#comecar">Na prática</a><a href="#video">Vídeos</a><a href="#prova">Medido</a>
+    <a href="#jeitos">A triagem</a><a href="#importantes">As 12</a><a href="#kit">O que vem no kit</a><a href="#comecar">Na prática</a><a href="#video">Vídeos</a><a href="#prova">Medido</a>
   </nav>
   <span class="lang" aria-label="Idioma">
     <a class="on" href="./" aria-current="true">PT</a>
@@ -400,7 +400,7 @@
 
 <!-- ========== EM UMA FRASE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
-  <p class="kicker">Em uma frase</p>
+  <p class="kicker">Para que serve este kit</p>
   <p class="frase"><strong>Você quer usar o que o Claude lançou de bom, sem gastar a semana lendo anúncio.</strong> Em novembro de 2026 a Anthropic, empresa que faz o Claude, lançou doze novidades em duas semanas, cada uma num plano e num lugar diferente. Este kit gratuito traz:</p>
   <ul class="tres-j">
     <li><b>a triagem das novidades</b>: três perguntas que dizem testar agora, marcar um bloco, guardar ou ignorar;</li>
@@ -653,6 +653,28 @@
 </div></section>
 
 <!-- ========== ANTES DE INSTALAR ========== -->
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">Quanto custa</p>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia e o kit são gratuitos. Você precisa de uma conta do Claude, em qualquer plano, e os pedidos gastam o limite dela. Algumas novidades só existem em plano pago, e duas podem cobrar por uso: o conselheiro com o Fable e o Ship para equipes. Confira o preço no site oficial.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>O Claude faz a triagem com você, confere se a novidade mudou, ajuda nos testes e revisa a semana. Tudo isso gasta o limite do seu plano.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>O triagem.py é opcional e roda no seu computador só com Python 3. Ele separa as novidades, mostra os testes e guarda os resultados sem usar IA.</p></div>
+<div class="cu-c"><h3>🔌 Serviço externo</h3><p>O kit não chama API nem pede chave. Se você testar o Ship para equipes, ele cobra por tokens, até em modo observar. O Fable como conselheiro cobra do crédito de uso.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Fazer a triagem conversando com o Claude</td><td data-l="Quem faz">🧠 Claude</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Ou fazer a triagem no computador, com seu plano e seus problemas</td><td data-l="Quem faz">⚙️ triagem.py</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Conferir na página oficial se a novidade mudou</td><td data-l="Quem faz">🧠 Claude</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Fazer o teste da novidade escolhida</td><td data-l="Quem faz">🧠 Claude e você</td><td data-l="O que gasta">limite do seu plano; algumas cobram por uso</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Testar o conselheiro numa tarefa difícil, se ele entrar na sua triagem</td><td data-l="Quem faz">🧠 Claude</td><td data-l="O que gasta">limite do plano; com o Fable, pode cobrar por uso</td><td data-l="Onde se troca o modelo"><code>/advisor</code></td></tr>
+<tr><td data-l="Etapa">Anotar o que serviu e ver o relatório</td><td data-l="Quem faz">⚙️ triagem.py</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Revisar a semana e decidir o que fica</td><td data-l="Quem faz">🧠 Claude</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+</table></div>
+<p class="cu-n">Os planos e avisos de cobrança estão em novidades.json, lidos nas páginas oficiais em 27/11/2026. Tarefas longas e testes repetidos para comparar gastam mais do seu limite.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
   <p class="kicker">Antes de instalar</p>
   <h2>O que você precisa ter, e o que o kit não promete</h2>
@@ -677,6 +699,33 @@
 </div></section>
 
 <!-- ========== COMEÇAR ========== -->
+<section id="kit"><div class="wrap">
+<p class="kicker">O que vem no kit</p>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para você escolher, entre 12 novidades do Claude, até três que valem um teste nesta semana e deixar o resto para depois. Para isso, você recebe tudo o que está na lista abaixo. É grátis: os pedidos você cola no Claude, sem instalar nada além dele; o programa é opcional, roda no seu computador e pede Python 3.</p>
+<div class="duas">
+<div class="bloco">
+<h3>As peças principais</h3>
+<ul class="lista sim">
+<li><div><strong>Catálogo das 12 novidades</strong><span>reúne, de cada novidade, os planos, onde funciona, o passo a passo do teste, o cuidado e o link oficial.</span></div></li>
+<li><div><strong>Pedido da triagem</strong><span>faz o Claude perguntar seu plano, onde você usa e seus problemas, e separar o que testar do que pode esperar.</span></div></li>
+<li><div><strong>Pedidos para testar e revisar</strong><span>ajudam a conferir se a novidade mudou, a fazer cinco dos testes e a decidir no fim da semana o que fica.</span></div></li>
+<li><div><strong>Programa da triagem</strong><span>cruza seu perfil com o catálogo e mostra o que testar, agendar, conferir, guardar ou ignorar, com o motivo.</span></div></li>
+<li><div><strong>Roteiro de cada teste</strong><span>mostra na tela os passos do teste da novidade escolhida, como saber se serviu e o cuidado a tomar.</span></div></li>
+<li><div><strong>Registro dos seus testes</strong><span>guarda o resultado e a nota que você informa e lista o que já testou e o que serviu.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Exemplo de triagem pronta</strong><span>mostra o resultado para quem usa o plano Pro no terminal do Linux: três para testar, duas para guardar e sete para ignorar.</span></div></li>
+<li><div><strong>O que foi e o que não foi testado</strong><span>separa o que foi testado do que só foi lido na página oficial e lista boatos que ela não confirma.</span></div></li>
+<li><div><strong>Testes do programa</strong><span>conferem, com 18 verificações automáticas, o catálogo, as regras da triagem e o registro dos resultados.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">Na prática</p>
   <h2>Para começar, cole este pedido no Claude</h2>

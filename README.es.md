@@ -55,6 +55,33 @@ Regla: como máximo **3 pruebas por semana**.
 | desktop | Claude Code en Desktop: paneles y temas | Mac, Windows; Linux beta |
 | advisor | Advisor (consejero) | Claude Code; Fable se cobra del crédito de uso |
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Necesitas una cuenta de Claude, en cualquier plan, y los pedidos gastan el límite de esa cuenta. Algunas novedades solo existen en plan de pago, y dos pueden cobrar por uso: el consejero con Fable y Ship para equipos. Revisa el precio en el sitio oficial.
+
+- **🧠 IA:** Claude hace el triaje contigo, verifica si la novedad cambió, ayuda en las pruebas y revisa la semana. Todo eso gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** El triagem.py es opcional y corre en tu computadora solo con Python 3. Separa las novedades, muestra las pruebas y guarda los resultados sin usar IA.
+- **🔌 Servicio externo:** El kit no llama a ninguna API ni pide clave. Si pruebas Ship para equipos, cobra por tokens, incluso en modo observar. Fable como consejero cobra del crédito de uso.
+
+## Qué incluye el kit
+
+Este kit te ayuda a elegir, entre 12 novedades de Claude, hasta tres que valen una prueba esta semana y dejar lo demás para después. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Catálogo de las 12 novedades](novidades.json)**: reúne, de cada novedad, los planes, dónde funciona, el paso a paso de la prueba, la precaución y el enlace oficial.
+- **[Pedido del triaje (en portugués)](prompts/PROMPTS.md)**: hace que Claude te pregunte tu plan, dónde lo usas y tus problemas, y separe lo que conviene probar de lo que puede esperar.
+- **[Pedidos para probar y revisar (en portugués)](prompts/PROMPTS.md)**: ayudan a verificar si la novedad cambió, a hacer cinco de las pruebas y a decidir al final de la semana qué se queda.
+- **[Programa del triaje](triagem.py)**: cruza tu perfil con el catálogo y muestra qué probar, reservar, verificar, guardar o ignorar, con el motivo.
+- **[Guía de cada prueba](triagem.py)**: muestra en pantalla los pasos de la prueba de la novedad elegida, cómo saber si sirvió y la precaución que debes tener.
+- **[Registro de tus pruebas](triagem.py)**: guarda el resultado y la nota que indicas y lista lo que ya probaste y lo que sirvió.
+
+**Qué más incluye**
+
+- **[Ejemplo de triaje listo](exemplos/perfil-pro-linux.txt)**: muestra el resultado para quien usa el plan Pro en la terminal de Linux: tres para probar, dos para guardar y siete para ignorar.
+- **[Qué se probó y qué no (en portugués)](LIMITES.md)**: separa lo que se probó de lo que solo se leyó en la página oficial y lista rumores que esta no confirma.
+- **[Pruebas del programa](tests/test_triagem.py)**: verifican, con 18 comprobaciones automáticas, el catálogo, las reglas del triaje y el registro de los resultados.
+
 ## El proceso, de principio a fin
 
 | # | Paso | Comando / dónde | Quién |
